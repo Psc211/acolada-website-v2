@@ -6,12 +6,12 @@ import { buildTelUrl, buildWhatsAppUrl, siteConfig } from "@/config/site";
 import { AcoladaLogo } from "./AcoladaLogo";
 
 const quickLinks = [
-  { href: "#categorii", label: "Categorii" },
-  { href: "#marci", label: "Mărci & Utilaje" },
-  { href: "#cerere-oferta", label: "Cerere ofertă" },
-  { href: "#despre", label: "Despre noi" },
-  { href: "#intrebari", label: "Întrebări frecvente" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#categorii", label: "Categorii" },
+  { href: "/#marci", label: "Mărci & Utilaje" },
+  { href: "/#cerere-oferta", label: "Cerere ofertă" },
+  { href: "/#despre", label: "Despre noi" },
+  { href: "/#intrebari", label: "Întrebări frecvente" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export function Footer() {
@@ -100,10 +100,29 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-white/10 pt-6 text-xs text-forest-100/60">
-          <p>
-            © {year} {siteConfig.name} Tecuci. Toate drepturile rezervate.
-          </p>
+        <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-forest-100/65 sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-1">
+            <p>
+              © {year} {siteConfig.company.legalName} • CUI {siteConfig.company.cui} •
+              Reg. Com. {siteConfig.company.regCom}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href="/confidentialitate"
+              className="transition hover:text-amber-300"
+            >
+              Politică de confidențialitate
+            </a>
+            <a
+              href="https://anpc.ro/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition hover:text-amber-300"
+            >
+              ANPC
+            </a>
+          </div>
         </div>
       </div>
     </footer>

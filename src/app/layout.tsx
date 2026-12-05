@@ -25,6 +25,9 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
+  alternates: {
+    canonical: "/",
+  },
   title: {
     default: `${siteConfig.name} Tecuci — Piese Tractoare, Utilaje Agricole, Anvelope & Baterii`,
     template: `%s | ${siteConfig.name} Tecuci`,

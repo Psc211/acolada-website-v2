@@ -1,6 +1,33 @@
 import { NextResponse } from "next/server";
 import { siteConfig } from "@/config/site";
 
+// Rate limiter ușor în memorie (per instanță serverless)
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minute
+const RATE_LIMIT_MAX = 5;
+const ipRequests = new Map<string, number[]>();
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const timestamps = (ipRequests.get(ip) || []).filter(
+    (ts) => now - ts < RATE_LIMIT_WINDOW_MS
+  );
+  if (timestamps.length >= RATE_LIMIT_MAX) {
+    ipRequests.set(ip, timestamps);
+    return true;
+  }
+  timestamps.push(now);
+  ipRequests.set(ip, timestamps);
+  return false;
+}
+
+function getClientIp(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for");
+  if (forwarded) {
+    return forwarded.split(",")[0]?.trim() || "unknown";
+  }
+  return request.headers.get("x-real-ip") || "unknown";
+}
+
 function cleanString(value: unknown, maxLength: number): string {
   if (typeof value !== "string") return "";
   return value.trim().slice(0, maxLength);
@@ -42,6 +69,44 @@ export async function POST(request: Request) {
   const body = rawBody as Record<string, unknown>;
 
   try {
+    // 1. Verificare honeypot anti-spam (dacă un bot completează câmpul ascuns, ignorăm silențios)
+    const honeypot = cleanString(body.website, 200);
+    if (honeypot) {
+      return NextResponse.json({
+        ok: true,
+        mode: "email_sent",
+        message:
+          "Cererea ta a fost trimisă către magazinul Acolada! Revenim către tine cât mai repede.",
+      });
+    }
+
+    // 2. Verificare timp minim de completare (oprește trimiterile automate instant)
+    if (typeof body.formLoadedAt === "number" && Number.isFinite(body.formLoadedAt)) {
+      const elapsedMs = Date.now() - body.formLoadedAt;
+      if (elapsedMs >= 0 && elapsedMs < 1500) {
+        return NextResponse.json(
+          {
+            ok: false,
+            error: "Te rugăm să aștepți o secundă și să încerci din nou.",
+          },
+          { status: 429 }
+        );
+      }
+    }
+
+    // 3. Rate limiting simplu per IP
+    const clientIp = getClientIp(request);
+    if (clientIp !== "unknown" && isRateLimited(clientIp)) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error:
+            "Ai trimis prea multe cereri într-un timp scurt. Te rugăm să ne suni direct sau să ne scrii pe WhatsApp.",
+        },
+        { status: 429 }
+      );
+    }
+
     const category = cleanString(body.category, 120);
     const machinery = cleanString(body.machinery, 200);
     const partNeeded = cleanString(body.partNeeded, 500);

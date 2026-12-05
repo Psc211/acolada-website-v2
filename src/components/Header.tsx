@@ -6,11 +6,11 @@ import { AcoladaLogo } from "./AcoladaLogo";
 import { buildTelUrl, siteConfig } from "@/config/site";
 
 const navLinks = [
-  { href: "#categorii", label: "Categorii" },
-  { href: "#marci", label: "Mărci & Utilaje" },
-  { href: "#cerere-oferta", label: "Cerere ofertă" },
-  { href: "#despre", label: "Despre noi" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#categorii", label: "Categorii" },
+  { href: "/#marci", label: "Mărci & Utilaje" },
+  { href: "/#cerere-oferta", label: "Cerere ofertă" },
+  { href: "/#despre", label: "Despre noi" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export function Header() {
@@ -31,7 +31,7 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6">
         <a
-          href="#"
+          href="/"
           aria-label="Acolada — Acasă"
           className="rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-700"
         >
@@ -62,7 +62,7 @@ export function Header() {
             <span>{siteConfig.contact.phoneDisplay}</span>
           </a>
           <a
-            href="#cerere-oferta"
+            href="/#cerere-oferta"
             className="inline-flex items-center justify-center whitespace-nowrap rounded-xl bg-amber-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-amber-700"
           >
             Cere ofertă
@@ -102,7 +102,7 @@ export function Header() {
           </nav>
           <div className="mt-4 flex flex-col gap-2.5 border-t border-slate-100 pt-4">
             <a
-              href="#cerere-oferta"
+              href="/#cerere-oferta"
               onClick={() => setMenuOpen(false)}
               className="inline-flex w-full items-center justify-center rounded-xl bg-amber-600 px-4 py-3 text-sm font-bold text-white shadow-sm"
             >

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import {
   AlertCircle,
   Camera,
@@ -42,6 +42,8 @@ export function QuoteFormSection({
   const [notes, setNotes] = useState("");
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
+  const [website, setWebsite] = useState(""); // Câmp honeypot invizibil anti-spam
+  const formLoadedAtRef = useRef<number>(Date.now());
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -126,6 +128,8 @@ export function QuoteFormSection({
           customerName: customerName.trim(),
           customerPhone: customerPhone.trim(),
           notes: notes.trim(),
+          website,
+          formLoadedAt: formLoadedAtRef.current,
         }),
       });
 
@@ -238,6 +242,19 @@ export function QuoteFormSection({
               noValidate
               className="rounded-3xl border border-slate-200 bg-surface p-6 shadow-sm sm:p-8"
             >
+              {/* Câmp honeypot anti-spam (invizibil pentru utilizatori) */}
+              <div className="sr-only" aria-hidden="true">
+                <label htmlFor="quote-website">Website</label>
+                <input
+                  id="quote-website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                />
+              </div>
               <div className="grid gap-5 sm:grid-cols-2">
                 {/* Categoria */}
                 <div>

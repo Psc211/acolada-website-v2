@@ -18,11 +18,17 @@ export interface DaySchedule {
 
 export const siteConfig = {
   name: "Acolada",
-  legalName: "Magazin Acolada",
+  legalName: "ACOLADA S.R.L.",
+  company: {
+    legalName: "ACOLADA S.R.L.",
+    cui: "RO10048707",
+    regCom: "J1997001055179",
+    foundedYear: 1997,
+  },
   tagline: "Piese tractoare, utilaje agricole, anvelope & baterii",
   description:
     "Magazin local în Tecuci (Str. Cuza Vodă nr. 3, Galați) specializat în piese de tractor, piese pentru utilaje agricole, roți și anvelope agricole, baterii, uleiuri, filtre și piese auto uzuale. Ridicare directă din magazin și consultanță rapidă.",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://acolada-tecuci.ro",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://www.acolada-tecuci.ro",
 
   contact: {
     phoneRaw: "0728846027",
