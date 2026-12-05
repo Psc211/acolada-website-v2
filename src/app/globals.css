@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-forest-950: #0f291e;
+  --color-forest-900: #163829;
+  --color-forest-800: #1b4332;
+  --color-forest-700: #245742;
+  --color-forest-600: #2f6f54;
+  --color-forest-100: #e7f0eb;
+  --color-forest-50: #f3f7f5;
+
+  --color-amber-700: #b45309;
+  --color-amber-600: #d97706;
+  --color-amber-500: #f59e0b;
+  --color-amber-100: #fef3c7;
+  --color-amber-50: #fffbeb;
+
+  --color-surface: #fafaf8;
+  --color-surface-muted: #f2f4f1;
+  --color-whatsapp: #16a34a;
+  --color-whatsapp-dark: #15803d;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-surface);
+  color: #1e293b;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+}
+
+/* Subtle section anchor offset for sticky header */
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+@media (min-width: 1024px) {
+  section[id] {
+    scroll-margin-top: 6.75rem;
+  }
+}
