@@ -25,10 +25,10 @@ export const siteConfig = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://acolada-tecuci.ro",
 
   contact: {
-    phoneRaw: "0722302398",
-    phoneDisplay: "0722 302 398",
-    whatsappNumber: "40722302398", // Fără "+" și fără "0" inițial
-    email: "contact@acolada-tecuci.ro",
+    phoneRaw: "0728846027",
+    phoneDisplay: "0728 846 027",
+    whatsappNumber: "40728846027", // Fără "+" și fără "0" inițial
+    email: "acolada.tecuci@gmail.com",
   },
 
   address: {
@@ -38,30 +38,32 @@ export const siteConfig = {
     country: "România",
     postalCode: "805300",
     full: "Str. Cuza Vodă nr. 3, Tecuci, jud. Galați, România",
-    mapsQuery: "Strada Cuza Voda 3, Tecuci, Galati, Romania",
-    googleMapsUrl:
-      "https://www.google.com/maps/search/?api=1&query=Strada+Cuza+Voda+3,+Tecuci,+Galati,+Romania",
-    wazeUrl:
-      "https://waze.com/ul?q=Strada%20Cuza%20Voda%203%2C%20Tecuci%2C%20Galati%2C%20Romania&navigate=yes",
+    coordinates: {
+      lat: 45.8439831,
+      lng: 27.4355667,
+    },
+    mapsQuery: "SC ACOLADA SRL, Strada Cuza Voda 3, Tecuci, Galati, Romania",
+    googleMapsUrl: "https://maps.app.goo.gl/m88zs6Bk62rQo49H7",
+    wazeUrl: "https://waze.com/ul?ll=45.8439831%2C27.4355667&navigate=yes",
     mapsEmbedUrl:
-      "https://maps.google.com/maps?q=Strada%20Cuza%20Voda%203%2C%20Tecuci%2C%20Galati%2C%20Romania&t=&z=16&ie=UTF8&iwloc=&output=embed",
+      "https://maps.google.com/maps?q=45.8439831,27.4355667+(SC+ACOLADA+SRL)&hl=ro&z=17&output=embed",
   },
 
   // Program orientativ — actualizează orele exacte ale magazinului aici
   hoursDisplay: [
     { days: "Luni – Vineri", hours: "08:00 – 17:00" },
-    { days: "Sâmbătă", hours: "08:00 – 13:00" },
-    { days: "Duminică", hours: "Închis" },
+    { days: "Sâmbătă", hours: "08:00 – 14:00" },
+    { days: "Duminică", hours: "08:00 – 13:00" },
   ],
 
   schedule: [
-    { dayIndex: 0, label: "Duminică", closed: true },
+    { dayIndex: 0, label: "Duminică", open: "08:00", close: "13:00" },
     { dayIndex: 1, label: "Luni", open: "08:00", close: "17:00" },
     { dayIndex: 2, label: "Marți", open: "08:00", close: "17:00" },
     { dayIndex: 3, label: "Miercuri", open: "08:00", close: "17:00" },
     { dayIndex: 4, label: "Joi", open: "08:00", close: "17:00" },
     { dayIndex: 5, label: "Vineri", open: "08:00", close: "17:00" },
-    { dayIndex: 6, label: "Sâmbătă", open: "08:00", close: "13:00" },
+    { dayIndex: 6, label: "Sâmbătă", open: "08:00", close: "14:00" },
   ] as DaySchedule[],
 
   images: {
@@ -346,7 +348,7 @@ export function getShopOpenStatus(now: Date = new Date()): {
     return {
       isOpen: true,
       label: "L–V 08:00–17:00",
-      detail: "Sâmbătă 08:00–13:00",
+      detail: "S 08:00–14:00 • D 08:00–13:00",
     };
   }
 }

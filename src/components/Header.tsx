@@ -39,7 +39,11 @@ export function Header() {
             <span>Ridicare directă din magazin</span>
           </div>
           <div className="flex items-center gap-4 text-forest-100">
-            <span>L–V: 08:00–17:00 • Sâmbătă: 08:00–13:00</span>
+            <span>
+              {siteConfig.hoursDisplay
+                .map((row) => `${row.days}: ${row.hours}`)
+                .join(" • ")}
+            </span>
             <a
               href={buildTelUrl()}
               className="inline-flex items-center gap-1.5 font-semibold text-amber-300 transition hover:text-amber-200"

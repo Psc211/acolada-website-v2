@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { getShopOpenStatus } from "@/config/site";
+import { getShopOpenStatus, siteConfig } from "@/config/site";
 
 export function OpenStatusBadge({ className = "" }: { className?: string }) {
   const [status, setStatus] = useState<{
@@ -20,7 +20,9 @@ export function OpenStatusBadge({ className = "" }: { className?: string }) {
         className={`inline-flex items-center gap-2 rounded-full border border-forest-800/15 bg-forest-50 px-3 py-1 text-xs font-semibold text-forest-800 ${className}`}
       >
         <span className="h-2 w-2 rounded-full bg-forest-600" />
-        L–V 08:00–17:00 • Sâmbătă 08:00–13:00
+        {siteConfig.hoursDisplay
+          .map((row) => `${row.days}: ${row.hours}`)
+          .join(" • ")}
       </span>
     );
   }

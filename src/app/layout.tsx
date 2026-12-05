@@ -86,21 +86,32 @@ export default function RootLayout({
       postalCode: siteConfig.address.postalCode,
       addressCountry: "RO",
     },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: siteConfig.address.coordinates.lat,
+      longitude: siteConfig.address.coordinates.lng,
+    },
+    hasMap: siteConfig.address.googleMapsUrl,
     areaServed: ["Tecuci", "Galați", "Vrancea", "Vaslui"],
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        opens: "08:00",
-        closes: "17:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Saturday"],
-        opens: "08:00",
-        closes: "13:00",
-      },
-    ],
+    openingHoursSpecification: siteConfig.schedule
+      .filter((day) => !day.closed && day.open && day.close)
+      .map((day) => {
+        const schemaDays = [
+          "Sunday",
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+        ];
+        return {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: schemaDays[day.dayIndex],
+          opens: day.open,
+          closes: day.close,
+        };
+      }),
   };
 
   return (
