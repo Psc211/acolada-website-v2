@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { ArrowRight, CheckCircle2, Layers } from "lucide-react";
+import { ArrowRight, Layers } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
 export interface CategoriesSectionProps {
@@ -26,7 +26,6 @@ export function CategoriesSection({ onSelectCategory }: CategoriesSectionProps) 
           </h2>
           <p className="mt-3 text-base leading-relaxed text-slate-600">
             Alege categoria care te interesează și cere rapid preț sau verificare de stoc.
-            Ridicarea se face direct din magazinul nostru din Tecuci.
           </p>
         </div>
 
@@ -44,27 +43,18 @@ export function CategoriesSection({ onSelectCategory }: CategoriesSectionProps) 
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover transition duration-500 group-hover:scale-[1.03]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-forest-950/35 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-forest-950/25 via-transparent to-transparent" />
               </div>
 
               <div className="flex flex-1 flex-col p-6">
                 <h3 className="font-heading text-xl font-bold text-forest-950">
                   {cat.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
                   {cat.description}
                 </p>
 
-                <ul className="mt-4 space-y-2 border-t border-slate-100 pt-4 text-sm text-slate-700">
-                  {cat.highlights.map((item) => (
-                    <li key={item} className="flex items-start gap-2">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-forest-700" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-6 pt-2">
+                <div className="mt-5 pt-2">
                   <button
                     type="button"
                     onClick={() => onSelectCategory(cat.id)}

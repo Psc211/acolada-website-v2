@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Menu, Phone, X, MapPin } from "lucide-react";
+import { Menu, Phone, X } from "lucide-react";
 import { AcoladaLogo } from "./AcoladaLogo";
 import { buildTelUrl, siteConfig } from "@/config/site";
 
@@ -29,43 +29,19 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
-      {/* Mini bară utilitară pe desktop */}
-      <div className="hidden border-b border-slate-100 bg-forest-900 text-forest-50 lg:block">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-2 text-xs">
-          <div className="flex items-center gap-2 text-forest-100">
-            <MapPin className="h-3.5 w-3.5 text-amber-400" />
-            <span>{siteConfig.address.full}</span>
-            <span className="text-forest-600">|</span>
-            <span>Ridicare directă din magazin</span>
-          </div>
-          <div className="flex items-center gap-4 text-forest-100">
-            <span>
-              {siteConfig.hoursDisplay
-                .map((row) => `${row.days}: ${row.hours}`)
-                .join(" • ")}
-            </span>
-            <a
-              href={buildTelUrl()}
-              className="inline-flex items-center gap-1.5 font-semibold text-amber-300 transition hover:text-amber-200"
-            >
-              <Phone className="h-3.5 w-3.5" />
-              {siteConfig.contact.phoneDisplay}
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* Bară principală de navigare */}
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6">
         <a
           href="#"
           aria-label="Acolada — Acasă"
-          className="focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-700 rounded-lg"
+          className="rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-700"
         >
-          <AcoladaLogo showSubtitle />
+          <AcoladaLogo />
         </a>
 
-        <nav className="hidden items-center gap-6 whitespace-nowrap lg:flex xl:gap-7" aria-label="Navigare principală">
+        <nav
+          className="hidden items-center gap-6 whitespace-nowrap lg:flex xl:gap-7"
+          aria-label="Navigare principală"
+        >
           {navLinks.map((link) => (
             <a
               key={link.href}

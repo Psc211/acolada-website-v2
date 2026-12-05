@@ -3,7 +3,6 @@
 import React, { useRef, useState } from "react";
 import { Header } from "./Header";
 import { Hero } from "./Hero";
-import { TrustStrip } from "./TrustStrip";
 import { CategoriesSection } from "./CategoriesSection";
 import { BrandsSection } from "./BrandsSection";
 import { QuoteFormSection } from "./QuoteFormSection";
@@ -31,7 +30,6 @@ export function HomeClient() {
       <Header />
       <main className="flex-1">
         <Hero />
-        <TrustStrip />
         <CategoriesSection onSelectCategory={handleSelectCategory} />
         <BrandsSection />
         <QuoteFormSection

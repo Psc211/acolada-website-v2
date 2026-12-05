@@ -28,10 +28,6 @@ export function LocationContactSection() {
           <h2 className="mt-3 font-heading text-2xl font-extrabold tracking-tight text-forest-950 sm:text-3xl lg:text-4xl">
             Te așteptăm la magazinul Acolada din Tecuci
           </h2>
-          <p className="mt-3 text-base leading-relaxed text-slate-600">
-            Ridicare directă din magazin — verifici piesa pe loc și primești consultanță
-            rapidă înainte de drum.
-          </p>
         </div>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-stretch">
@@ -57,10 +53,10 @@ export function LocationContactSection() {
                       Adresă magazin
                     </p>
                     <p className="mt-0.5 text-base font-bold text-forest-950">
-                      Tecuci, Galați, România, Str. Cuza Vodă nr. 3
+                      {siteConfig.address.full}
                     </p>
                     <p className="mt-0.5 text-xs text-slate-500">
-                      Cod poștal {siteConfig.address.postalCode} • Ridicare directă din magazin
+                      Cod poștal {siteConfig.address.postalCode}
                     </p>
                   </div>
                 </div>

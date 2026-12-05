@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { ChevronDown, HelpCircle, Phone } from "lucide-react";
-import { buildTelUrl, siteConfig } from "@/config/site";
+import { ChevronDown, HelpCircle } from "lucide-react";
+import { siteConfig } from "@/config/site";
 
 export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -21,10 +21,6 @@ export function FaqSection() {
           <h2 className="mt-3 font-heading text-2xl font-extrabold tracking-tight text-forest-950 sm:text-3xl lg:text-4xl">
             Informații utile înainte să vii la magazin
           </h2>
-          <p className="mt-3 text-base text-slate-600">
-            Răspunsuri rapide despre identificarea pieselor fără cod, comenzi și
-            ridicarea din Tecuci.
-          </p>
         </div>
 
         <div className="mt-10 space-y-3">
@@ -68,27 +64,6 @@ export function FaqSection() {
               </div>
             );
           })}
-        </div>
-
-        <div className="mt-8 flex flex-col items-center justify-between gap-4 rounded-2xl border border-forest-800/15 bg-forest-50 p-5 text-center sm:flex-row sm:text-left">
-          <p className="text-sm font-medium text-slate-700">
-            Mai ai o întrebare despre o piesă, o anvelopă sau o baterie?
-          </p>
-          <div className="flex flex-wrap justify-center gap-2.5">
-            <a
-              href="#cerere-oferta"
-              className="inline-flex items-center justify-center rounded-xl bg-amber-600 px-4 py-2 text-sm font-bold text-white shadow-2xs transition hover:bg-amber-700"
-            >
-              Trimite o cerere
-            </a>
-            <a
-              href={buildTelUrl()}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-forest-900 shadow-2xs transition hover:bg-slate-50"
-            >
-              <Phone className="h-4 w-4 text-forest-700" />
-              <span>{siteConfig.contact.phoneDisplay}</span>
-            </a>
-          </div>
         </div>
       </div>
     </section>

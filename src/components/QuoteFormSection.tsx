@@ -11,7 +11,6 @@ import {
   MessageCircle,
   Phone,
   Send,
-  Store,
 } from "lucide-react";
 import {
   buildQuoteWhatsAppMessage,
@@ -212,35 +211,23 @@ export function QuoteFormSection({
               </div>
             </div>
 
-            {/* Telefon direct & ridicare locală */}
-            <div className="mt-4 space-y-3 rounded-2xl border border-slate-200 bg-surface p-5">
-              <div className="flex items-center justify-between gap-3">
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                    Preferi să vorbești direct?
-                  </p>
-                  <p className="mt-0.5 text-sm font-semibold text-slate-800">
-                    Sună-ne și verificăm stocul pe loc
-                  </p>
-                </div>
-                <a
-                  href={buildTelUrl()}
-                  className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-forest-800 px-4 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-forest-900"
-                >
-                  <Phone className="h-4 w-4" />
-                  <span>{siteConfig.contact.phoneDisplay}</span>
-                </a>
+            {/* Telefon direct */}
+            <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-surface p-5">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  Preferi să vorbești direct?
+                </p>
+                <p className="mt-0.5 text-sm font-semibold text-slate-800">
+                  Sună-ne și verificăm stocul pe loc
+                </p>
               </div>
-
-              <div className="flex items-start gap-2.5 border-t border-slate-200/80 pt-3 text-sm text-slate-600">
-                <Store className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-                <span>
-                  <strong className="font-semibold text-slate-800">
-                    Ridicare directă din magazin:
-                  </strong>{" "}
-                  Tecuci, Galați, România, Str. Cuza Vodă nr. 3.
-                </span>
-              </div>
+              <a
+                href={buildTelUrl()}
+                className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-forest-800 px-4 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-forest-900"
+              >
+                <Phone className="h-4 w-4" />
+                <span>{siteConfig.contact.phoneDisplay}</span>
+              </a>
             </div>
           </div>
 
@@ -397,15 +384,6 @@ export function QuoteFormSection({
                     className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs transition focus:border-forest-700 focus:outline-none focus:ring-2 focus:ring-forest-700/20"
                   />
                 </div>
-              </div>
-
-              {/* Notă vizibilă despre poză */}
-              <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-forest-800/10 bg-forest-50 px-4 py-3 text-sm text-slate-700">
-                <Camera className="mt-0.5 h-4 w-4 shrink-0 text-forest-700" />
-                <p>
-                  Nu știi codul piesei? Apasă <strong>„Trimite pe WhatsApp”</strong> și
-                  atașează direct o poză cu piesa veche sau cu dimensiunea de pe anvelopă.
-                </p>
               </div>
 
               {/* Mesaj de eroare */}
